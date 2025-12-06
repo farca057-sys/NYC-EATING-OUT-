@@ -1,0 +1,270 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f7f3ec;
+  --bg-card: #ffffff;
+  --text-main: #222222;
+  --text-muted: #6b6b6b;
+  --accent: #f28c3a;
+  --accent-soft: rgba(242, 140, 58, 0.1);
+  --accent-strong: #f76b1c;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* Hero */
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem 2rem;
+}
+
+.hero-inner {
+  max-width: 720px;
+  text-align: center;
+}
+
+.hero-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  margin: 0 0 0.7rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+
+.scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+.scroll-link:hover {
+  border-color: var(--accent);
+}
+
+/* Story container */
+
+.story {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem 3rem;
+}
+
+/* Blocks */
+
+.block {
+  margin-bottom: 3rem;
+}
+
+.block h2 {
+  font-size: 1.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.block h3 {
+  font-size: 1.1rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.block p,
+.block li {
+  color: var(--text-muted);
+}
+
+.section-tag {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+/* Hypothesis */
+
+.hypothesis {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.8rem;
+  margin-top: 0.9rem;
+  background: var(--accent-soft);
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+
+/* Cards */
+
+.card {
+  margin: 1.3rem 0;
+  padding: 1.2rem 1.1rem 1.3rem;
+  background: var(--bg-card);
+  border-radius: 1.1rem;
+}
+
+.card-soft {
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+}
+
+.card-outline {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.card-subtitle {
+  font-size: 0.95rem;
+  margin: 0 0 0.2rem;
+}
+
+.card-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+/* Canvas */
+
+canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Donut grid */
+
+.donut-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .donut-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.donut-item {
+  text-align: center;
+}
+
+.donut-item h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.donut-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+/* Divider */
+
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.1rem 0 0.9rem;
+}
+
+/* Legend */
+
+.legend-box {
+  margin: 1rem 0 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  background: #fff7ef;
+  border: 1px solid rgba(242, 140, 58, 0.25);
+  font-size: 0.83rem;
+}
+
+.legend-box p {
+  margin: 0.1rem 0;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.legend-eating {
+  background: #f28c3a;
+}
+
+.legend-shopping {
+  background: #4b8ef5;
+}
+
+/* Tiny notes */
+
+.tiny-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.7rem;
+}
+
+/* Wrap-up */
+
+.block-wrapup ul {
+  padding-left: 1.1rem;
+}
+
+.block-wrapup li {
+  color: var(--text-muted);
+}
+
+.footer-note {
+  margin-top: 1.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+
+
+
+
+

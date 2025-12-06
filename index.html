@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Over Stuff · How NYC spends</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-emoji">🍽️</div>
+      <p class="eyebrow">NYC · Spending the city</p>
+      <h1>FOOD OVER STUFF: how New Yorkers turn money into meals</h1>
+      <p class="subtitle">A simple data story about life in the city.</p>
+      <a href="#intro" class="scroll-link">Start the story ↓</a>
+    </div>
+  </header>
+
+  <main class="story">
+    <!-- Intro -->
+    <section id="intro" class="block">
+      <h2>Why this project?</h2>
+      <p>
+        In New York, it feels normal to spend more money on <strong>eating out</strong> than on
+        actual things. Coffee runs, takeout, dinners, late-night snacks, it all adds up fast.
+      </p>
+      <p>
+        I wanted to know if this is just a feeling, or if the <strong>city itself</strong>
+        pushes people to spend more on food than on stuff.
+      </p>
+      <h3>What I looked at</h3>
+      <ul>
+        <li><strong>Income level</strong> - how having more money changes daily choices.</li>
+        <li><strong>Restaurant density</strong> - how many places to eat are nearby.</li>
+        <li><strong>Apartment size</strong> - how much space people have to store things.</li>
+      </ul>
+
+      <h3>Hypothesis</h3>
+      <p class="hypothesis">
+        New Yorkers spend more money on eating out than on shopping because they earn more,
+        are surrounded by restaurants, and live in small apartments that do not leave much room
+        for extra stuff.
+      </p>
+    </section>
+
+    <!-- 1 · Income -->
+    <section id="income" class="block">
+      <p class="section-tag">PART 1 · INCOME</p>
+      <h2>When more money means more meals out</h2>
+      <p>
+        Many New Yorkers work long hours. When time is tight and income is higher, it becomes
+        easy to pay for convenience: coffee on the way to class, takeout after work, brunch on
+        the weekend.
+      </p>
+      <p>
+        I built a simple model of three income groups, low, middle, and high, and estimated how
+        their yearly extra spending (not rent) might split between
+        <strong>eating out</strong> and <strong>shopping for stuff</strong>.
+      </p>
+
+      <h3>First view: three income groups as donuts</h3>
+      <p>
+        Each donut shows how one group splits its budget. As income rises, the share going to
+        eating out grows.
+      </p>
+
+      <div class="legend-box">
+        <p><span class="legend-dot legend-eating"></span> Eating out (restaurants, coffee, takeout)</p>
+        <p><span class="legend-dot legend-shopping"></span> Shopping (clothes, home goods, stuff)</p>
+      </div>
+
+      <div class="card card-soft">
+        <div class="donut-grid">
+          <div class="donut-item">
+            <h4>Low income</h4>
+            <canvas id="donutLow"></canvas>
+            <p class="donut-note">Careful with eating out. More money goes to basic products.</p>
+          </div>
+          <div class="donut-item">
+            <h4>Middle income</h4>
+            <canvas id="donutMid"></canvas>
+            <p class="donut-note">Eating out and shopping are almost balanced.</p>
+          </div>
+          <div class="donut-item">
+            <h4>High income</h4>
+            <canvas id="donutHigh"></canvas>
+            <p class="donut-note">Convenience wins. Most extra money goes to food outside.</p>
+          </div>
+        </div>
+
+        <hr class="card-divider" />
+
+        <h3 class="card-subtitle">Stacked view: all three groups together</h3>
+        <p class="card-caption">
+          Here, 100 percent of each group budget is split into eating out and shopping.
+        </p>
+        <canvas id="incomeStacked"></canvas>
+        <p class="tiny-note">
+          Numbers are simplified and rounded. The pattern follows national surveys:
+          as income rises, eating out spending grows faster than spending on products.
+        </p>
+      </div>
+
+      <h3>What this says about NYC</h3>
+      <p>
+        NYC has many middle and high income households. For them, paying for prepared food
+        becomes normal, not special. That helps explain why so much money flows into meals and
+        snacks instead of more belongings.
+      </p>
+    </section>
+
+    <!-- 2 · Restaurant density -->
+    <section id="restaurants" class="block">
+      <p class="section-tag">PART 2 · RESTAURANTS</p>
+      <h2>Food on every corner</h2>
+      <p>
+        New York is full of places to eat, restaurants, delis, bodegas, and fast casual spots.
+        When food is everywhere, you do not have to plan. You just tap your card and keep going.
+      </p>
+      <p>
+        I made a small comparison between cities using two ideas:
+      </p>
+      <ul>
+        <li><strong>Restaurants per 10,000 residents</strong></li>
+        <li><strong>Eating out index</strong> (100 equals U.S. average)</li>
+      </ul>
+
+      <div class="card card-outline">
+        <h3 class="card-subtitle">Restaurants per person vs eating out index</h3>
+        <p class="card-caption">
+          Each dot is a city. Moving right means more restaurants per person. Moving up means more money spent on eating out.
+        </p>
+        <canvas id="restaurantScatter"></canvas>
+        <p class="tiny-note">
+          NYC is in the top right area: many restaurants and a high eating out index.
+        </p>
+      </div>
+
+      <h3>Reading the dots</h3>
+      <p>
+        Cities like <strong>NYC</strong>, <strong>Miami</strong>, and <strong>Los Angeles</strong>
+        lean toward more restaurants and more eating out. Places with fewer restaurants per person
+        sit closer to the middle.
+      </p>
+      <p>
+        In New York, the easiest choice is almost always to just grab something. The city streets
+        make eating out the default, not the exception.
+      </p>
+    </section>
+
+    <!-- 3 · Apartment size -->
+    <section id="apartments" class="block">
+      <p class="section-tag">PART 3 · APARTMENTS</p>
+      <h2>Small apartments, less room for stuff</h2>
+      <p>
+        Compared to the U.S. average, NYC apartments are small. Less floor space means less storage:
+        fewer closets, smaller bedrooms, and not much extra room for random purchases.
+      </p>
+      <p>
+        I compared simple, rounded averages of apartment size in square feet for a few cities
+        and the U.S. as a whole.
+      </p>
+
+      <div class="card card-soft">
+        <h3 class="card-subtitle">Average apartment size as buildings</h3>
+        <p class="card-caption">
+          Each bar is a city. Taller bars mean bigger average apartments and more space for stuff.
+        </p>
+        <canvas id="apartmentBars"></canvas>
+      </div>
+
+      <h3>What small spaces do to spending</h3>
+      <p>
+        In New York, every new object has to be worth the space it takes up. Buying more clothes,
+        decor, or home goods quickly runs into a physical limit: there is nowhere to put them.
+      </p>
+      <p>
+        Food does not need storage. It is eaten and gone. That makes it easier to say yes to
+        another meal out than to another bag of things that has to fit in the closet.
+      </p>
+    </section>
+
+    <!-- Wrap-up -->
+    <section id="wrapup" class="block block-wrapup">
+      <h2>Putting it all together</h2>
+      <p>
+        Each part of this story looks at one side of NYC life:
+      </p>
+      <ul>
+        <li><strong>Income</strong> makes convenience more affordable.</li>
+        <li><strong>Restaurants</strong> make eating out the easiest option.</li>
+        <li><strong>Small apartments</strong> make owning less feel practical.</li>
+      </ul>
+
+      <h3>How the charts support the hypothesis</h3>
+      <p>
+        The income donuts and stacked bar chart show that as income rises, the share of extra money
+        going to eating out increases. This supports the idea that higher income New Yorkers are more
+        likely to pay for convenience food instead of buying more things.
+      </p>
+      <p>
+        The restaurant scatter plot places NYC in a position with many restaurants per person and a
+        high eating out index compared to other cities. This supports the idea that the city is filled
+        with places to eat, which makes spending on food very easy and very common.
+      </p>
+      <p>
+        The apartment size bar chart shows that NYC apartments are smaller than the U.S. average
+        and smaller than units in some other big cities. This supports the idea that there is less
+        physical space for stuff, so people are more likely to spend money on experiences like food
+        instead of on more objects.
+      </p>
+      <p>
+        Together, these three visuals support the hypothesis that New Yorkers spend more on eating out
+        than on shopping. It is not only about bad budgeting or personal taste. The structure of the city,
+        including income levels, restaurant density, and housing size, quietly pushes people toward food
+        and experiences instead of more stuff.
+      </p>
+      <p class="footer-note">
+        Food Over Stuff · NYC spending story · Class data visualization project<br />
+        Values simplified and rounded from public sources for educational use.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
